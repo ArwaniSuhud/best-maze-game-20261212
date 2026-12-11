@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Maze — Find the Way Out</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark">&#9678;</span>
+      <div>
+        <h1>Lantern Maze</h1>
+        <p class="tagline">Light the dark. Find the keys. Escape.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">LEVEL</span><span class="value" id="statLevel">1</span></div>
+      <div class="stat"><span class="label">TIME</span><span class="value" id="statTime">00:00.0</span></div>
+      <div class="stat"><span class="label">STEPS</span><span class="value" id="statSteps">0</span></div>
+      <div class="stat"><span class="label">KEYS</span><span class="value" id="statKeys">&#9675; 0/1</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="value" id="statBest">--:--</span></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btnNew" type="button">New Maze</button>
+      <button id="btnRestart" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="boardWrap">
+      <canvas id="mazeCanvas" width="700" height="700"></canvas>
+      <div id="winOverlay" class="hidden">
+        <div class="win-card">
+          <div class="win-star">&#10022;</div>
+          <h2 id="winTitle">You Escaped!</h2>
+          <p id="winText">The lantern lights the way out.</p>
+          <div class="win-stats">
+            <div><span class="label">TIME</span><strong id="winTime">--</strong></div>
+            <div><span class="label">STEPS</span><strong id="winSteps">--</strong></div>
+            <div><span class="label">LEVEL</span><strong id="winLevel">--</strong></div>
+          </div>
+          <button id="btnNext" type="button">Next Maze &#9654;</button>
+          <button id="btnAgain" type="button" class="ghost">Play Same Level Again</button>
+        </div>
+      </div>
+      <div id="toast" class="hidden"></div>
+    </div>
+
+    <aside id="side">
+      <section class="panel">
+        <h3>Minimap — explored so far</h3>
+        <canvas id="miniCanvas" width="220" height="220"></canvas>
+        <p class="hint">Dark squares are still unknown. The map fills in as you explore.</p>
+      </section>
+      <section class="panel">
+        <h3>How to play</h3>
+        <ul class="controls">
+          <li><b>WASD / Arrow keys</b> — walk one step</li>
+          <li><b>Click a corridor</b> — walk there automatically</li>
+          <li><b>Gold key</b> — collect it to unlock the exit gate</li>
+          <li><b>Green portal</b> — the way out (locked until all keys are found)</li>
+          <li><b>Violet wisps</b> — avoid them! A touch sends you back to the start and costs +5s</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h3>Legend</h3>
+        <ul class="legend">
+          <li><span class="dot dot-player"></span> You — the lantern bearer</li>
+          <li><span class="dot dot-key"></span> Gold key</li>
+          <li><span class="dot dot-exit"></span> Exit portal</li>
+          <li><span class="dot dot-wisp"></span> Wisp (danger)</li>
+          <li><span class="dot dot-fog"></span> Unexplored dark</li>
+        </ul>
+        <p class="hint" id="levelNote">Level 1: a 21&times;21 maze, 1 key to find.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span>Lantern Maze — an original maze game. No network, no tracking, just you and the dark.</span>
+  </footer>
+</div>
+
+<script src="maze.js"></script>
+<script src="pathfind.js"></script>
+<script src="render.js"></script>
+<script src="input.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
